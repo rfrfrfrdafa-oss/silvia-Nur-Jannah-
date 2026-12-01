@@ -7,7 +7,7 @@
    ============================================================================ */
 
 const PORTFOLIO_CONFIG = {
-  emailAddress: "silvia.nurjannah@contoh.email", // Ganti dengan alamat email asli Silvia
+  emailAddress: "silvianrjnnh123@gmail.com",
 
   socialLinks: {
     instagram: {
@@ -27,8 +27,8 @@ const PORTFOLIO_CONFIG = {
     },
     email: {
       label: "Email",
-      handle: "silvia.nurjannah@contoh.email (Menyusul)",
-      url: "", // Contoh: "mailto:silvia@email.com"
+      handle: "silvianrjnnh123@gmail.com",
+      url: "mailto:silvianrjnnh123@gmail.com",
     },
     whatsapp: {
       label: "WhatsApp",
