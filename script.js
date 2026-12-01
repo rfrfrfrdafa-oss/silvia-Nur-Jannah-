@@ -20,25 +20,10 @@ const PORTFOLIO_CONFIG = {
       handle: "@silv1iaa_",
       url: "https://www.tiktok.com/@silv1iaa_",
     },
-    linkedin: {
-      label: "LinkedIn",
-      handle: "Silvia Nur Jannah (Link menyusul)",
-      url: "", // Contoh: "https://linkedin.com/in/username"
-    },
     email: {
       label: "Email",
       handle: "silvianrjnnh123@gmail.com",
       url: "mailto:silvianrjnnh123@gmail.com",
-    },
-    whatsapp: {
-      label: "WhatsApp",
-      handle: "Kontak WhatsApp (Link menyusul)",
-      url: "", // Contoh: "https://wa.me/628xxxxxxxxxx"
-    },
-    github: {
-      label: "GitHub",
-      handle: "github.com/silvia (Link menyusul)",
-      url: "", // Contoh: "https://github.com/username"
     },
   },
 
@@ -110,9 +95,30 @@ const PORTFOLIO_CONFIG = {
       tags: ["Python", "Google Colab", "Tugas PT", "Logika Program"],
       theme: "berry",
     },
+    {
+      id: "proj-4",
+      title: "Latihan Python – Logika Percabangan (if / elif / else)",
+      category: "Python",
+      status: "Google Colab · Python",
+      year: "2026",
+      image: "p1.png",
+      imageAlt: "Latihan Python logika percabangan if elif else di Google Colab",
+      thumbPosition: "center 26%",
+      summary:
+        "Latihan pemrograman Python di Google Colab yang menerapkan percabangan if, elif, dan else untuk mengecek syarat usia, skor nilai, dan kelas dari warna bed.",
+      overview:
+        "Latihan pemrograman Python di Google Colab mengenai alur logika percabangan dengan kata kunci if, elif, dan else. Mencakup tiga program input interaktif: validasi batas usia pembuatan KTP, penilaian skor angka, serta penentuan kelas X, XI, atau XII berdasarkan warna bed.",
+      highlights: [
+        "Memvalidasi kelayakan usia KTP dengan percabangan if, elif, dan else.",
+        "Menguji input nilai angka untuk menampilkan kategori nilai secara otomatis.",
+        "Menggunakan method .lower() pada input warna bed (merah, kuning, hijau) untuk menentukan kelas.",
+      ],
+      tags: ["Python", "Google Colab", "Percabangan", "if / elif / else"],
+      theme: "rose",
+    },
   ],
 
-  /* Daftar Piagam Penghargaan, Sertifikat & Slot Lisensi */
+  /* Daftar Piagam Penghargaan Resmi Silvia Nur Jannah */
   certificates: [
     {
       id: "cert-1",
@@ -140,20 +146,6 @@ const PORTFOLIO_CONFIG = {
       summary:
         "Piagam Penghargaan sebagai Juara 3 Lari 800 Meter Putri pada Lomba Olahraga dan Seni Tingkat SD/MI se-Kecamatan Prambon dalam rangka peringatan HUT Kemerdekaan RI ke-77 (9–18 Agustus 2022), asal sekolah SDN Cangkringturi.",
       topics: ["Juara 3", "Lari 800 Meter", "HUT RI ke-77", "2022"],
-      verifyUrl: "",
-    },
-    {
-      id: "cert-3",
-      type: "Lisensi",
-      title: "Lisensi & Sertifikasi Kompetensi RPL",
-      issuer: "Menunggu Pembaruan · Siap Ditambahkan",
-      date: "Menyusul",
-      credentialId: "Slot khusus sertifikat/lisensi kejuruan RPL",
-      image: "",
-      imageAlt: "",
-      summary:
-        "Slot ini disiapkan untuk menampilkan sertifikat kursus pemrograman maupun lisensi uji kompetensi Rekayasa Perangkat Lunak yang akan datang.",
-      topics: ["Kompetensi RPL", "Web & Python", "Siap Diisi"],
       verifyUrl: "",
     },
   ],
@@ -474,8 +466,11 @@ function initProjects(openModalCallback) {
     filtered.forEach((project, idx) => {
       const card = document.createElement("article");
       card.className = "glass-card project-card";
+      const thumbStyle = project.thumbPosition
+        ? ` style="object-position: ${escapeHtml(project.thumbPosition)}"`
+        : "";
       const thumbMedia = project.image
-        ? `<img src="${escapeHtml(encodeURI(project.image))}" alt="${escapeHtml(project.imageAlt || project.title)}" loading="lazy" />`
+        ? `<img src="${escapeHtml(encodeURI(project.image))}" alt="${escapeHtml(project.imageAlt || project.title)}" loading="lazy"${thumbStyle} />`
         : buildProjectIllustration(project.theme);
 
       card.innerHTML = `
@@ -558,66 +553,49 @@ function initProjects(openModalCallback) {
 }
 
 /* ============================================================================
-   RENDER & FILTER SERTIFIKAT & LISENSI
+   RENDER SERTIFIKAT & PIAGAM PENGHARGAAN
    ============================================================================ */
 
 function initCertificates(openModalCallback) {
   const grid = document.getElementById("certificates-grid");
-  const filterButtons = Array.from(document.querySelectorAll("#cert-filters .filter-btn"));
   if (!grid) return;
 
   const items = PORTFOLIO_CONFIG.certificates;
-  let activeType = "all";
+  grid.innerHTML = "";
 
-  const renderCerts = () => {
-    const filtered = items.filter((item) => activeType === "all" || item.type === activeType);
-    grid.innerHTML = "";
+  items.forEach((cert, idx) => {
+    const card = document.createElement("article");
+    card.className = "glass-card cert-card";
+    const certMedia = cert.image
+      ? `<div class="cert-thumb"><img src="${escapeHtml(encodeURI(cert.image))}" alt="${escapeHtml(cert.imageAlt || cert.title)}" loading="lazy" /></div>`
+      : `<div class="cert-thumb">${buildProjectIllustration("blush")}</div>`;
 
-    filtered.forEach((cert, idx) => {
-      const isLicense = cert.type === "Lisensi";
-      const card = document.createElement("article");
-      card.className = "glass-card cert-card";
-      const certMedia = cert.image
-        ? `<div class="cert-thumb"><img src="${escapeHtml(encodeURI(cert.image))}" alt="${escapeHtml(cert.imageAlt || cert.title)}" loading="lazy" /></div>`
-        : `<div class="cert-thumb">${buildProjectIllustration("blush")}</div>`;
+    card.innerHTML = `
+      ${certMedia}
+      <div class="cert-head">
+        <span class="cert-type-badge">${escapeHtml(cert.type)}</span>
+        <span class="cert-date">${escapeHtml(cert.date)}</span>
+      </div>
+      <h3 class="cert-title">${escapeHtml(cert.title)}</h3>
+      <p class="cert-issuer">${escapeHtml(cert.issuer)}</p>
+      <p class="cert-summary">${escapeHtml(cert.summary)}</p>
+      <p class="cert-id-line">${escapeHtml(cert.credentialId)}</p>
+      <div class="project-tags">
+        ${cert.topics.map((topic) => `<span class="tag-chip">${escapeHtml(topic)}</span>`).join("")}
+      </div>
+      <div class="cert-actions">
+        <button class="btn btn-soft btn-sm" type="button" data-open-cert="${escapeHtml(cert.id)}">
+          Lihat Detail
+        </button>
+      </div>
+    `;
 
-      card.innerHTML = `
-        ${certMedia}
-        <div class="cert-head">
-          <span class="cert-type-badge ${isLicense ? "is-license" : ""}">${escapeHtml(cert.type)}</span>
-          <span class="cert-date">${escapeHtml(cert.date)}</span>
-        </div>
-        <h3 class="cert-title">${escapeHtml(cert.title)}</h3>
-        <p class="cert-issuer">${escapeHtml(cert.issuer)}</p>
-        <p class="cert-summary">${escapeHtml(cert.summary)}</p>
-        <p class="cert-id-line">${escapeHtml(cert.credentialId)}</p>
-        <div class="project-tags">
-          ${cert.topics.map((topic) => `<span class="tag-chip">${escapeHtml(topic)}</span>`).join("")}
-        </div>
-        <div class="cert-actions">
-          <button class="btn btn-soft btn-sm" type="button" data-open-cert="${escapeHtml(cert.id)}">
-            Lihat Detail
-          </button>
-        </div>
-      `;
-
-      card.querySelector("[data-open-cert]")?.addEventListener("click", () => {
-        openModalCallback(filtered, idx, "certificate");
-      });
-
-      grid.appendChild(card);
+    card.querySelector("[data-open-cert]")?.addEventListener("click", () => {
+      openModalCallback(items, idx, "certificate");
     });
-  };
 
-  filterButtons.forEach((btn) => {
-    btn.addEventListener("click", () => {
-      activeType = btn.dataset.certFilter || "all";
-      filterButtons.forEach((b) => b.classList.toggle("active", b === btn));
-      renderCerts();
-    });
+    grid.appendChild(card);
   });
-
-  renderCerts();
 }
 
 /* ============================================================================
@@ -794,11 +772,8 @@ function initContactForm() {
   const subjectInput = document.getElementById("contact-subject");
   const messageInput = document.getElementById("contact-message");
   const counterEl = document.getElementById("char-counter");
-  const draftEl = document.getElementById("draft-status");
   const feedbackEl = document.getElementById("form-feedback");
   const copyEmailBtn = document.getElementById("copy-email-btn");
-  const copyMsgBtn = document.getElementById("copy-message-btn");
-  const topicPills = Array.from(document.querySelectorAll(".topic-pill"));
 
   const DRAFT_KEY = "silvia_portfolio_contact_draft";
 
@@ -817,7 +792,6 @@ function initContactForm() {
         message: messageInput.value,
       };
       localStorage.setItem(DRAFT_KEY, JSON.stringify(payload));
-      if (draftEl) draftEl.textContent = "Draf tersimpan";
     } catch {
       // Abaikan jika penyimpanan lokal dibatasi peramban
     }
@@ -832,9 +806,6 @@ function initContactForm() {
       if (emailInput && saved.email) emailInput.value = saved.email;
       if (subjectInput && saved.subject) subjectInput.value = saved.subject;
       if (messageInput && saved.message) messageInput.value = saved.message;
-      if (draftEl && (saved.name || saved.message)) {
-        draftEl.textContent = "Draf dipulihkan";
-      }
     } catch {
       // Abaikan JSON rusak
     }
@@ -854,41 +825,12 @@ function initContactForm() {
     });
   });
 
-  topicPills.forEach((pill) => {
-    pill.addEventListener("click", () => {
-      topicPills.forEach((p) => p.classList.remove("active"));
-      pill.classList.add("active");
-      if (subjectInput) {
-        subjectInput.value = pill.dataset.topic || "";
-        saveDraft();
-        subjectInput.focus();
-      }
-    });
-  });
-
   copyEmailBtn?.addEventListener("click", async () => {
     const ok = await copyText(PORTFOLIO_CONFIG.emailAddress);
     showToast(
       ok
         ? `Alamat ${PORTFOLIO_CONFIG.emailAddress} disalin.`
         : "Gagal menyalin email secara otomatis."
-    );
-  });
-
-  copyMsgBtn?.addEventListener("click", async () => {
-    const formatted = [
-      `Kepada: Silvia Nur Jannah`,
-      `Dari: ${nameInput?.value.trim() || "(Belum diisi)"} (${emailInput?.value.trim() || "-"})`,
-      `Subjek: ${subjectInput?.value.trim() || "(Belum diisi)"}`,
-      "",
-      messageInput?.value.trim() || "(Pesan kosong)",
-    ].join("\n");
-
-    const ok = await copyText(formatted);
-    showToast(
-      ok
-        ? "Format pesan berhasil disalin ke papan klip."
-        : "Tidak dapat menyalin pesan secara otomatis."
     );
   });
 
@@ -909,14 +851,12 @@ function initContactForm() {
       return;
     }
 
-    feedbackEl.textContent = `Terima kasih, ${name}! Pesan Anda tentang "${subject}" siap diteruskan. (Mode pratinjau lokal — sambungkan endpoint email atau Formspree saat publikasi.)`;
+    feedbackEl.textContent = `Terima kasih, ${name}! Pesan Anda tentang "${subject}" siap diteruskan ke ${PORTFOLIO_CONFIG.emailAddress}.`;
     feedbackEl.className = "form-feedback is-success";
     showToast("Pesan berhasil divalidasi dan dicatat.");
 
     form.reset();
-    topicPills.forEach((p) => p.classList.remove("active"));
     updateCounter();
-    if (draftEl) draftEl.textContent = "Terkirim";
     try {
       localStorage.removeItem(DRAFT_KEY);
     } catch {
